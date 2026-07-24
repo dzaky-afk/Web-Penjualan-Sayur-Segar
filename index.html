@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaniDirect - Marketplace Sayuran Segar dari Petani & Rekomendasi AI</title>
+  <meta name="description" content="Platform Marketplace Sayuran Segar Langsung dari Petani Berbasis Content-Based Filtering & Cosine Similarity. Tanpa Perantara, Transparan, Segar & Terpercaya.">
+  
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Vector Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Fluid Background Animated Liquid Orbs -->
+  <div class="liquid-bg">
+    <div class="liquid-orb orb-1"></div>
+    <div class="liquid-orb orb-2"></div>
+    <div class="liquid-orb orb-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-icon-wrap">
+          <i data-lucide="sprout" style="width: 22px; height: 22px;"></i>
+        </div>
+        Tani<span>Direct</span>
+        <span class="logo-badge">Petani Direct</span>
+      </a>
+
+      <!-- Role Switcher (Pembeli vs Petani) -->
+      <div class="role-switcher">
+        <button class="role-btn active" data-role="pembeli">
+          <i data-lucide="shopping-bag" style="width: 16px; height: 16px;"></i> Pembeli
+        </button>
+        <button class="role-btn" data-role="petani">
+          <i data-lucide="user-check" style="width: 16px; height: 16px;"></i> Dashboard Petani
+        </button>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="nav-actions">
+        <button class="btn-icon" onclick="openTransactionHistoryModal()" title="Riwayat Transaksi">
+          <i data-lucide="receipt" style="width: 20px; height: 20px;"></i>
+        </button>
+        <button class="btn-icon" id="cartBtn" title="Keranjang Belanja">
+          <i data-lucide="shopping-cart" style="width: 20px; height: 20px;"></i>
+          <span class="badge-count" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BUYER VIEW -->
+  <div id="buyerView">
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+            <span>Rekomendasi Pintar Content-Based Filtering</span>
+          </div>
+          <h1 class="hero-title">
+            Sayuran Segar Langsung dari <span>Petani Lokal</span>
+          </h1>
+          <p class="hero-desc">
+            Beli hasil panen segar kualitas Grade A/B/C dan Organik tanpa tengkulak. Didukung sistem rekomendasi Cosine Similarity untuk sayuran tersegar & termurah.
+          </p>
+          <div class="hero-buttons">
+            <a href="#katalog" class="btn-primary">
+              <i data-lucide="shopping-bag" style="width: 18px; height: 18px;"></i> Belanja Sayuran
+            </a>
+            <a href="#rekomendasi" class="btn-outline">
+              <i data-lucide="cpu" style="width: 18px; height: 18px;"></i> Lihat Rekomendasi AI
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Value Proposition Features Bar -->
+    <section class="features-bar">
+      <div class="liquid-glass feature-card">
+        <div class="feature-icon-wrap">
+          <i data-lucide="award" style="width: 26px; height: 26px;"></i>
+        </div>
+        <div class="feature-info">
+          <h4>Sistem Grade Kualitas</h4>
+          <p>Grade A (Super), B (Standar), C (Industri/Olahan)</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass feature-card">
+        <div class="feature-icon-wrap">
+          <i data-lucide="leaf" style="width: 26px; height: 26px;"></i>
+        </div>
+        <div class="feature-info">
+          <h4>Pilihan Organik</h4>
+          <p>Bebas pestisida sintetis dengan sertifikat petani</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass feature-card">
+        <div class="feature-icon-wrap">
+          <i data-lucide="calculator" style="width: 26px; height: 26px;"></i>
+        </div>
+        <div class="feature-info">
+          <h4>Recommendation Engine</h4>
+          <p>Kalkulasi Cosine Similarity berbasis fitur produk</p>
+        </div>
+      </div>
+
+      <div class="liquid-glass feature-card">
+        <div class="feature-icon-wrap">
+          <i data-lucide="shield-check" style="width: 26px; height: 26px;"></i>
+        </div>
+        <div class="feature-info">
+          <h4>Harga Adil Petani</h4>
+          <p>100% keuntungan langsung ke kelompok tani</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content-Based Filtering Recommendation Showcase -->
+    <section class="recom-section" id="rekomendasi">
+      <div class="recom-box liquid-glass">
+        <div class="recom-header">
+          <div>
+            <h2 class="section-title">
+              <i data-lucide="target" style="width: 26px; height: 26px; color: var(--liquid-gold);"></i>
+              Rekomendasi Sayuran Serupa (Content-Based Filtering)
+            </h2>
+            <p class="section-subtitle">
+              Sayuran dengan kecocokan fitur tertinggi berdasarkan vektor kategori, grade, status organik, dan tanggal panen.
+            </p>
+          </div>
+          <div class="recom-badge-tag">
+            <i data-lucide="cpu" style="width: 16px; height: 16px;"></i>
+            <span>Cosine Similarity Engine</span>
+          </div>
+        </div>
+
+        <div class="recom-grid" id="recommendationsGrid">
+          <!-- Dynamic recommendations rendered via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <section class="catalog-section" id="katalog">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">
+            <i data-lucide="store" style="width: 26px; height: 26px; color: var(--liquid-neon);"></i>
+            Katalog Sayuran Segar
+          </h2>
+          <p class="section-subtitle">Pilih produk segar berdasarkan grade dan preferensi Anda</p>
+        </div>
+      </div>
+
+      <!-- Catalog Filters -->
+      <div class="catalog-controls">
+        <div class="search-filter-row">
+          <div class="search-box">
+            <span class="search-icon">
+              <i data-lucide="search" style="width: 18px; height: 18px;"></i>
+            </span>
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari bayam, tomat, wortel, organik, grade A..." />
+          </div>
+
+          <select id="categoryFilter" class="filter-select">
+            <option value="all">Semua Kategori</option>
+            <option value="Daun">Daun (Bayam, Kangkung, Sawi)</option>
+            <option value="Buah">Buah (Tomat, Cabai)</option>
+            <option value="Umbi">Umbi & Akar (Wortel, Kentang)</option>
+          </select>
+
+          <select id="gradeFilter" class="filter-select">
+            <option value="all">Semua Grade</option>
+            <option value="A">Grade A (Ukuran Besar & Mulus)</option>
+            <option value="B">Grade B (Standar Segar)</option>
+            <option value="C">Grade C (Untuk Olahan)</option>
+          </select>
+
+          <select id="sortFilter" class="filter-select">
+            <option value="recommendation">Urutan Rekomendasi</option>
+            <option value="freshness">Tersegar (Tanggal Panen)</option>
+            <option value="price-low">Harga Termurah</option>
+            <option value="price-high">Harga Tertinggi</option>
+          </select>
+        </div>
+
+        <!-- Quick Filter Pills -->
+        <div class="filter-group">
+          <button class="pill-btn active" data-filter-type="all" data-filter-val="all">
+            Semua
+          </button>
+          <button class="pill-btn" data-filter-type="organic" data-filter-val="organic">
+            <i data-lucide="leaf" style="width: 14px; height: 14px; color: var(--liquid-neon);"></i> 100% Organik
+          </button>
+          <button class="pill-btn" data-filter-type="grade" data-filter-val="A">
+            <i data-lucide="award" style="width: 14px; height: 14px; color: var(--liquid-gold);"></i> Grade A Super
+          </button>
+          <button class="pill-btn" data-filter-type="grade" data-filter-val="B">
+            <i data-lucide="tag" style="width: 14px; height: 14px;"></i> Grade B Hemat
+          </button>
+        </div>
+      </div>
+
+      <!-- Products Grid -->
+      <div class="products-grid" id="productsGrid">
+        <!-- Products rendered via app.js -->
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FARMER DASHBOARD VIEW -->
+  <div id="farmerDashboard" class="farmer-dashboard">
+    <div class="section-header" style="padding: 0; margin-bottom: 2rem;">
+      <div>
+        <h2 class="section-title">
+          <i data-lucide="trending-up" style="width: 26px; height: 26px; color: var(--liquid-neon);"></i>
+          Dashboard Penjualan Petani
+        </h2>
+        <p class="section-subtitle">Kelola hasil panen, upload produk baru, dan pantau ringkasan pendapatan</p>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+      <div class="stat-card liquid-glass">
+        <div class="stat-val">Rp 2.850.000</div>
+        <div class="stat-lbl">
+          <i data-lucide="receipt" style="width: 16px; height: 16px;"></i> Total Pendapatan Bulan Ini
+        </div>
+      </div>
+      <div class="stat-card liquid-glass">
+        <div class="stat-val">185 kg</div>
+        <div class="stat-lbl">
+          <i data-lucide="boxes" style="width: 16px; height: 16px;"></i> Sayuran Terjual
+        </div>
+      </div>
+      <div class="stat-card liquid-glass">
+        <div class="stat-val">4.9 / 5.0</div>
+        <div class="stat-lbl">
+          <i data-lucide="star" style="width: 16px; height: 16px; color: var(--liquid-gold);"></i> Skor Rating Petani
+        </div>
+      </div>
+      <div class="stat-card liquid-glass">
+        <div class="stat-val">99.2%</div>
+        <div class="stat-lbl">
+          <i data-lucide="truck" style="width: 16px; height: 16px;"></i> Ketepatan Pengiriman
+        </div>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem;">
+      
+      <!-- Upload Harvest Form -->
+      <div class="liquid-glass" style="padding: 1.8rem;">
+        <h3 style="color: var(--liquid-neon); font-size: 1.2rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="package-plus" style="width: 22px; height: 22px;"></i> Upload Hasil Panen Baru
+        </h3>
+        <form id="uploadProductForm">
+          <div class="form-group">
+            <label class="form-label">Nama Sayuran</label>
+            <input type="text" id="prodName" class="form-control" placeholder="Contoh: Bayam Hijau Organik" required />
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Kategori</label>
+              <select id="prodCategory" class="form-control">
+                <option value="Daun">Daun</option>
+                <option value="Buah">Buah</option>
+                <option value="Umbi">Umbi & Akar</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Grade Kualitas</label>
+              <select id="prodGrade" class="form-control">
+                <option value="A">Grade A (Super Mulus)</option>
+                <option value="B">Grade B (Sedikit Cacat)</option>
+                <option value="C">Grade C (Untuk Olahan)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label">Harga (Rp / kg)</label>
+              <input type="number" id="prodPrice" class="form-control" placeholder="12000" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Stok Hasil Panen (kg)</label>
+              <input type="number" id="prodStock" class="form-control" placeholder="50" required />
+            </div>
+          </div>
+
+          <div class="form-group" style="display: flex; align-items: center; gap: 0.6rem;">
+            <input type="checkbox" id="prodOrganic" style="width: 18px; height: 18px; accent-color: var(--liquid-mint);" />
+            <label for="prodOrganic" style="font-size: 0.9rem; color: #FFF; cursor: pointer; display: flex; align-items: center; gap: 0.4rem;">
+              <i data-lucide="leaf" style="width: 16px; height: 16px; color: var(--liquid-neon);"></i> Bebas Pestisida / Organik Sertifikat
+            </label>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Tag / Karakteristik (pisahkan dengan koma)</label>
+            <input type="text" id="prodTags" class="form-control" placeholder="segar, organik, hidroponik, manis..." />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Deskripsi Produk</label>
+            <textarea id="prodDesc" class="form-control" rows="3" placeholder="Jelaskan kondisi panen dan rasa sayuran..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+            <i data-lucide="send" style="width: 18px; height: 18px;"></i> Publikasikan Hasil Panen
+          </button>
+        </form>
+      </div>
+
+      <!-- Farmer Product Management List -->
+      <div class="liquid-glass" style="padding: 1.8rem;">
+        <h3 style="color: #FFF; font-size: 1.2rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+          <i data-lucide="boxes" style="width: 22px; height: 22px;"></i> Daftar Hasil Panen Aktif Anda
+        </h3>
+        <div id="farmerProductsList">
+          <!-- Dynamic farmer items rendered via app.js -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SHOPPING CART DRAWER -->
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3 style="color: #FFF; display: flex; align-items: center; gap: 0.5rem;">
+        <i data-lucide="shopping-cart" style="width: 20px; height: 20px; color: var(--liquid-neon);"></i> Keranjang Saya
+      </h3>
+      <button class="modal-close" id="closeCartBtn">
+        <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+      </button>
+    </div>
+    <div class="cart-body" id="cartBody">
+      <!-- Cart items -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cartTotal" style="color: var(--liquid-neon);">Rp 0</span>
+      </div>
+      <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="openCheckoutModal()">
+        Lanjut ke Checkout <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('checkoutModal')">
+        <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+      </button>
+      <h3 style="color: var(--liquid-neon); font-size: 1.3rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i data-lucide="credit-card" style="width: 24px; height: 24px;"></i> Checkout & Pembayaran Direct Petani
+      </h3>
+
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label class="form-label">Nama Lengkap Pembeli</label>
+          <input type="text" id="checkoutName" class="form-control" required placeholder="Contoh: Budi Santoso" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Alamat Pengiriman</label>
+          <textarea id="checkoutAddress" class="form-control" rows="2" required placeholder="Jl. Merdeka No. 45, Bandung..."></textarea>
+        </div>
+
+        <!-- Courier Selection -->
+        <div class="form-group">
+          <label class="form-label" style="display: flex; align-items: center; gap: 0.4rem;">
+            <i data-lucide="truck" style="width: 16px; height: 16px; color: var(--liquid-neon);"></i> Pilihan Pengiriman (Kurir Direct)
+          </label>
+          <div class="courier-grid">
+            <div class="option-card active" data-courier="TaniExpress" onclick="selectCourierOption('TaniExpress', this)">
+              <div class="option-header">
+                <span class="option-title"><i data-lucide="zap" style="width: 15px; height: 15px; color: var(--liquid-gold);"></i> TaniExpress</span>
+                <span class="badge-pill">Same Day</span>
+              </div>
+              <p class="option-desc">Tiba hari ini dalam 3 jam (Sayuran tersegar)</p>
+            </div>
+
+            <div class="option-card" data-courier="AmbilDirect" onclick="selectCourierOption('AmbilDirect', this)">
+              <div class="option-header">
+                <span class="option-title"><i data-lucide="map-pin" style="width: 15px; height: 15px; color: var(--liquid-neon);"></i> Ambil di Kebun</span>
+                <span class="badge-pill free">Gratis</span>
+              </div>
+              <p class="option-desc">Ambil langsung di kebun petani lokal</p>
+            </div>
+
+            <div class="option-card" data-courier="OjekLokal" onclick="selectCourierOption('OjekLokal', this)">
+              <div class="option-header">
+                <span class="option-title"><i data-lucide="bike" style="width: 15px; height: 15px; color: var(--liquid-cyan);"></i> Ojek Desa</span>
+                <span class="badge-pill">Reguler</span>
+              </div>
+              <p class="option-desc">Dukungan kurir lokal desa terdekat</p>
+            </div>
+          </div>
+          <input type="hidden" id="checkoutCourier" value="TaniExpress" />
+        </div>
+
+        <!-- Distance Field (Estimasi Jarak Kebun ke Tujuan) -->
+        <div class="form-group" id="distanceGroup" style="margin-top: 1rem;">
+          <label class="form-label" style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="display: flex; align-items: center; gap: 0.4rem;">
+              <i data-lucide="navigation" style="width: 16px; height: 16px; color: var(--liquid-neon);"></i> Estimasi Jarak Kebun ➔ Alamat (Rp 5.000 / km)
+            </span>
+            <span style="color: var(--liquid-gold); font-size: 0.8rem; font-weight: bold;" id="rateInfo">Tarif: Rp 5.000/km</span>
+          </label>
+          <div style="display: flex; align-items: center; gap: 0.8rem;">
+            <input type="range" id="deliveryDistanceRange" min="1" max="30" value="3" style="flex: 1; accent-color: var(--liquid-mint); cursor: pointer;" oninput="updateDeliveryDistance(this.value)" />
+            <div style="background: rgba(0,0,0,0.5); border: 1px solid var(--glass-border); padding: 0.5rem 1rem; border-radius: 10px; font-weight: bold; color: var(--liquid-neon); font-size: 0.95rem; min-width: 75px; text-align: center;" id="distanceDisplay">
+              3 km
+            </div>
+          </div>
+          <input type="hidden" id="deliveryDistance" value="3" />
+        </div>
+
+        <!-- Payment Method Selection with Bank & E-Wallet Logos -->
+        <div class="form-group" style="margin-top: 1.5rem;">
+          <label class="form-label" style="display: flex; align-items: center; gap: 0.4rem;">
+            <i data-lucide="wallet" style="width: 16px; height: 16px; color: var(--liquid-neon);"></i> Metode Pembayaran Direct Petani
+          </label>
+          
+          <div class="payment-grid">
+            
+            <!-- QRIS & E-Wallet Option -->
+            <div class="payment-card active" data-payment="QRIS" onclick="selectPaymentOption('QRIS', this)">
+              <div class="payment-card-header">
+                <div class="payment-title-wrap">
+                  <i data-lucide="qr-code" style="width: 20px; height: 20px; color: var(--liquid-neon);"></i>
+                  <strong>QRIS Instant (E-Wallet)</strong>
+                </div>
+                <span class="check-icon"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i></span>
+              </div>
+              <div class="bank-logos-row">
+                <span class="logo-pill qris">QRIS</span>
+                <span class="logo-pill gopay">gopay</span>
+                <span class="logo-pill ovo">ovo</span>
+                <span class="logo-pill dana">DANA</span>
+                <span class="logo-pill shopee">ShopeePay</span>
+              </div>
+              <p class="payment-subtext">Scan barcode QRIS serbaguna otomatis terverifikasi</p>
+            </div>
+
+            <!-- Bank Transfer Option -->
+            <div class="payment-card" data-payment="TransferBank" onclick="selectPaymentOption('TransferBank', this)">
+              <div class="payment-card-header">
+                <div class="payment-title-wrap">
+                  <i data-lucide="building-2" style="width: 20px; height: 20px; color: var(--liquid-cyan);"></i>
+                  <strong>Transfer Bank (Virtual Account)</strong>
+                </div>
+                <span class="check-icon"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i></span>
+              </div>
+              <div class="bank-logos-row">
+                <span class="logo-pill bca">BCA</span>
+                <span class="logo-pill mandiri">mandırı</span>
+                <span class="logo-pill bri">BRI</span>
+                <span class="logo-pill bni">BNI</span>
+              </div>
+              <p class="payment-subtext">Transfer cepat melalui m-Banking / ATM semua bank</p>
+            </div>
+
+            <!-- COD Cash Option -->
+            <div class="payment-card" data-payment="CODTani" onclick="selectPaymentOption('CODTani', this)">
+              <div class="payment-card-header">
+                <div class="payment-title-wrap">
+                  <i data-lucide="banknote" style="width: 20px; height: 20px; color: var(--liquid-gold);"></i>
+                  <strong>COD (Bayar Tunai di Tempat)</strong>
+                </div>
+                <span class="check-icon"><i data-lucide="check-circle-2" style="width: 18px; height: 18px;"></i></span>
+              </div>
+              <div class="bank-logos-row">
+                <span class="logo-pill cod">BAYAR DI TEMPAT</span>
+              </div>
+              <p class="payment-subtext">Bayar tunai langsung ke kurir setelah memeriksa kesegaran sayur</p>
+            </div>
+
+          </div>
+          <input type="hidden" id="checkoutPayment" value="QRIS" />
+        </div>
+
+        <div style="background: rgba(0,0,0,0.4); border: 1px solid var(--glass-border); padding: 1.4rem; border-radius: 16px; margin: 1.4rem 0;" id="checkoutSummary">
+          <!-- Summary rendered via app.js -->
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; font-size: 1.05rem; padding: 1rem;">
+          <i data-lucide="shield-check" style="width: 20px; height: 20px;"></i> Konfirmasi & Bayar Pesanan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TRANSACTION HISTORY MODAL -->
+  <div class="modal-backdrop" id="historyModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('historyModal')">
+        <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+      </button>
+      <h3 style="color: var(--liquid-neon); font-size: 1.3rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i data-lucide="receipt" style="width: 24px; height: 24px;"></i> Riwayat Transaksi & Pelacakan Pesanan
+      </h3>
+      <div id="historyList">
+        <!-- Rendered via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-msg" id="toastMsg">
+    <i data-lucide="check-circle-2" style="width: 20px; height: 20px;"></i>
+    <span class="toast-text">Notifikasi</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="recommendation.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>

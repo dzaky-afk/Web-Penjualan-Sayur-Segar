@@ -1,0 +1,12 @@
+{
+  "name": "petani-marketplace",
+  "version": "1.0.0",
+  "description": "Marketplace Sayuran Segar dari Petani dengan Recommendation Engine Cosine Similarity",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx -y vite --open",
+    "start": "npx -y vite --open",
+    "serve": "npx -y http-server -c-1 -o"
+  }
+}
